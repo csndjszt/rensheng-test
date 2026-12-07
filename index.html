@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c8342a">
+<meta name="description" content="你的2027年人生剧本 · 新年趣味测试：25道生活化题目，11种剧本结局，测测新的一年你会活成哪部剧。">
+<title>你的2027年人生剧本 · 新年趣味测试</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23c8342a'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23fbe9c8' font-family='serif' font-weight='700'%3E剧%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#faf5ec;
+  --card:#fffdf7;
+  --ink:#3a2e26;
+  --ink-soft:#6f5d4f;
+  --ink-faint:#9c8a77;
+  --red:#c8342a;
+  --red-deep:#a02620;
+  --gold:#d9a441;
+  --gold-soft:#e6d6ae;
+  --gold-faint:#f1e8d4;
+  --gold-bg:#fdf6e6;
+  --serif:"Songti SC","Noto Serif SC","STSong","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:16px}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:
+    radial-gradient(1100px 560px at 50% -8%, rgba(217,164,65,.18), transparent 62%),
+    radial-gradient(820px 520px at 108% 108%, rgba(200,52,42,.08), transparent 58%),
+    radial-gradient(820px 520px at -8% 108%, rgba(217,164,65,.12), transparent 58%),
+    var(--paper);
+  min-height:100vh;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(217,164,65,.10) 1px, transparent 1.6px);
+  background-size:26px 26px;
+}
+/* ---------- 背景装饰 ---------- */
+.lantern{position:fixed;top:0;z-index:1;pointer-events:none;transform-origin:top center}
+.lantern.l{left:4vw;animation:sway 5.2s ease-in-out infinite}
+.lantern.r{right:4vw;animation:sway 5.2s ease-in-out 1.4s infinite reverse}
+@media (max-width:640px){.lantern{width:46px}.lantern.l{left:3vw}.lantern.r{right:3vw}}
+@keyframes sway{0%,100%{transform:rotate(2.6deg)}50%{transform:rotate(-2.6deg)}}
+.fw{position:fixed;border-radius:50%;pointer-events:none;z-index:0;opacity:0;
+  background:radial-gradient(circle, rgba(217,164,65,.32), rgba(200,52,42,.16) 42%, transparent 68%)}
+.fw1{width:280px;height:280px;left:6%;top:12%}
+.fw2{width:220px;height:220px;right:8%;top:26%}
+.fw3{width:300px;height:300px;left:12%;bottom:8%}
+body.result-active .fw1{animation:fwGlow 3s ease-out .2s infinite}
+body.result-active .fw2{animation:fwGlow 3s ease-out 1s infinite}
+body.result-active .fw3{animation:fwGlow 3s ease-out 1.8s infinite}
+@keyframes fwGlow{0%{opacity:0;transform:scale(.55)}18%{opacity:.9}55%{opacity:.28;transform:scale(1.06)}100%{opacity:0;transform:scale(1.14)}}
+/* ---------- 页面骨架 ---------- */
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:18px 18px calc(26px + env(safe-area-inset-bottom))}
+.page{display:none}
+.page.active{display:block;animation:pageIn .45s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* ---------- 首页 ---------- */
+.home{text-align:center;padding-top:34px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;letter-spacing:2px;
+  color:var(--red-deep);background:var(--gold-bg);border:1px solid var(--gold-soft);
+  border-radius:999px;padding:6px 16px}
+.home-frame{margin:26px auto 0;max-width:400px;position:relative;padding:30px 18px 26px;border:1px solid var(--gold-soft);border-radius:6px;background:linear-gradient(180deg,rgba(255,253,247,.9),rgba(253,246,230,.6))}
+.home-frame::before,.home-frame::after{content:"";position:absolute;width:18px;height:18px;border:2.5px solid var(--red)}
+.home-frame::before{top:-2px;left:-2px;border-right:none;border-bottom:none;border-radius:4px 0 0 0}
+.home-frame::after{bottom:-2px;right:-2px;border-left:none;border-top:none;border-radius:0 0 4px 0}
+h1{font-family:var(--serif);font-weight:700;color:var(--red-deep);font-size:34px;line-height:1.35;letter-spacing:1px}
+.home-sub{margin-top:14px;color:var(--ink-soft);font-size:14.5px}
+.gold-div{display:flex;align-items:center;gap:10px;margin:16px auto 0;max-width:230px;color:var(--gold)}
+.gold-div::before,.gold-div::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold));}
+.gold-div::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.gold-div span{font-size:12px;letter-spacing:4px;color:var(--gold)}
+.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{font-size:12.5px;color:var(--ink-soft);background:rgba(255,253,247,.85);border:1px solid var(--gold-soft);border-radius:999px;padding:5px 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;
+  font-family:var(--sans);font-weight:600;letter-spacing:1px;user-select:none}
+.btn-main{margin-top:26px;background:linear-gradient(180deg,#d24a35,var(--red) 55%,var(--red-deep));color:#fff8ec;
+  font-size:17px;padding:15px 40px;border-radius:999px;box-shadow:0 10px 22px rgba(192,52,42,.30), inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-main:active{transform:translateY(1px) scale(.985)}
+.btn-ghost{background:transparent;border:1.5px solid var(--gold);color:var(--ink-soft);font-size:14px;padding:10px 22px;border-radius:999px;margin-top:14px}
+.btn-ghost:active{background:var(--gold-faint)}
+.home-note{margin-top:22px;font-size:12px;color:var(--ink-faint);line-height:1.8}
+/* ---------- 答题页 ---------- */
+.quiz-top{position:sticky;top:0;z-index:6;padding:12px 2px 10px;
+  background:linear-gradient(180deg,var(--paper) 82%,rgba(250,245,236,0));}
+.qt-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.qt-num{font-family:var(--serif);font-size:15px;color:var(--ink);letter-spacing:1px}
+.qt-num b{color:var(--red);font-size:19px}
+.qtag{font-size:12px;color:var(--red-deep);background:var(--gold-bg);border:1px solid var(--gold-soft);border-radius:999px;padding:3px 12px;letter-spacing:1px}
+.track{margin-top:10px;height:6px;border-radius:999px;background:var(--gold-faint);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--red));transition:width .35s ease}
+.qcard{position:relative;margin-top:14px;background:var(--card);border:1px solid var(--gold-soft);border-radius:18px;
+  padding:24px 18px 20px;box-shadow:0 8px 26px rgba(160,38,32,.08);overflow:hidden}
+.qcard::after{content:attr(data-num);position:absolute;top:-12px;right:2px;font-family:var(--serif);font-weight:700;
+  font-size:78px;color:rgba(217,164,65,.16);line-height:1;pointer-events:none}
+.qtext{font-size:17px;font-weight:600;line-height:1.65;letter-spacing:.3px}
+.opts{margin-top:16px}
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;cursor:pointer;
+  background:#fff;border:1.5px solid var(--gold-soft);border-radius:13px;padding:13px 14px;margin-top:10px;
+  font-family:var(--sans);font-size:15px;color:var(--ink);line-height:1.55;
+  transition:border-color .18s,background .18s,transform .18s,box-shadow .18s;animation:fadeUp .4s ease both}
+.opt:nth-child(1){animation-delay:.03s}.opt:nth-child(2){animation-delay:.08s}.opt:nth-child(3){animation-delay:.13s}.opt:nth-child(4){animation-delay:.18s}
+.opt .key{flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;border:1px solid var(--gold);
+  background:var(--gold-bg);color:var(--red-deep);font-size:12px;display:grid;place-items:center;font-weight:600;transition:.18s}
+.opt:hover{border-color:var(--red);transform:translateY(-1px)}
+.opt.sel{border-color:var(--red);background:#fdf1ec;box-shadow:inset 0 0 0 1px var(--red)}
+.opt.sel .key{background:var(--red);border-color:var(--red);color:#fff8ec}
+.qnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.btn-nav{font-size:14.5px;padding:12px 26px;border-radius:999px}
+.btn-prev{background:#fff;border:1.5px solid var(--gold-soft);color:var(--ink-soft)}
+.btn-prev:disabled{opacity:.4;cursor:default}
+.btn-next{background:linear-gradient(180deg,#d24a35,var(--red) 55%,var(--red-deep));border:none;color:#fff8ec;
+  font-weight:600;padding:12px 30px;box-shadow:0 6px 16px rgba(192,52,42,.24)}
+.btn-next:disabled{filter:grayscale(.45);opacity:.6;cursor:default}
+.qhint{text-align:center;font-size:12.5px;color:var(--red);min-height:18px;margin-top:10px;opacity:0;transition:opacity .2s}
+.qhint.show{opacity:1;animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* ---------- 生成页 ---------- */
+.gen{text-align:center;padding-top:16vh}
+.seal-wrap{position:relative;width:110px;height:110px;margin:0 auto;display:grid;place-items:center}
+.seal-ring{position:absolute;inset:0;border:2px dashed var(--gold);border-radius:50%;animation:spin 6s linear infinite}
+.seal{width:78px;height:78px;border:3px solid var(--red);border-radius:16px;display:grid;place-items:center;
+  color:var(--red);font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:2px;
+  animation:sealPulse 1.6s ease-in-out infinite;background:rgba(255,253,247,.9)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sealPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.gen-lines{margin-top:30px;font-size:15px;color:var(--ink-soft);min-height:26px;letter-spacing:1px}
+.gen-lines span{display:inline-block;animation:fadeUp .5s ease both}
+/* ---------- 结果页 ---------- */
+.share-card{position:relative;max-width:430px;margin:10px auto 0;background:var(--card);
+  border:1px solid var(--gold-soft);border-radius:22px;padding:0 20px 24px;overflow:hidden;
+  box-shadow:0 14px 44px rgba(160,38,32,.14)}
+.share-card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(217,164,65,.45);border-radius:16px;pointer-events:none}
+.rc-band{margin:0 -20px 4px;background:linear-gradient(120deg,var(--red-deep),var(--red) 55%,#d24a35);
+  color:#fbe9c8;text-align:center;font-size:12.5px;letter-spacing:3px;padding:10px 12px}
+.rc-stamp{position:absolute;top:46px;right:14px;transform:rotate(12deg);border:2px solid var(--red);color:var(--red);
+  font-family:var(--serif);font-weight:700;font-size:14px;letter-spacing:2px;border-radius:8px;padding:5px 8px;
+  background:rgba(255,253,247,.85);box-shadow:0 2px 8px rgba(160,38,32,.15);animation:stampIn .5s cubic-bezier(.2,1.6,.4,1) .35s both}
+@keyframes stampIn{from{opacity:0;transform:rotate(12deg) scale(1.9)}to{opacity:1;transform:rotate(12deg) scale(1)}}
+.rc-anim{opacity:0;animation:fadeUp .55s ease both;animation-delay:var(--d,0s)}
+.rc-eyebrow{text-align:center;font-size:12px;color:var(--ink-faint);letter-spacing:3px;margin-top:18px}
+.rc-name{text-align:center;font-family:var(--serif);font-weight:700;font-size:29px;color:var(--red-deep);
+  line-height:1.4;letter-spacing:1px;margin-top:6px}
+.rc-quote{text-align:center;font-family:var(--serif);font-size:14.5px;color:var(--ink-soft);margin-top:10px;line-height:1.7}
+.rc-quote::before{content:"「";color:var(--gold);margin-right:2px}
+.rc-quote::after{content:"」";color:var(--gold);margin-left:2px}
+.rc-sub{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.rc-sub .s{font-size:12px;color:var(--ink-soft);background:var(--gold-bg);border:1px solid var(--gold-soft);border-radius:999px;padding:4px 12px}
+.rc-sub .s b{color:var(--red)}
+.rc-sec-title{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:15.5px;color:var(--ink);letter-spacing:1px;margin-top:20px}
+.rc-sec-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold-soft),transparent)}
+.rc-sec p{font-size:13.8px;color:var(--ink-soft);line-height:1.85;margin-top:8px;text-align:justify}
+.rc-sec p b{color:var(--red)}
+.panel{margin-top:6px}
+@media (min-width:720px){.panel{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;align-items:center}}
+.radar-box{text-align:center;padding:6px 0 0}
+.radar-box svg{width:min(252px,66vw);height:auto}
+.radar-data{transform-origin:50% 50%;animation:radarIn .8s cubic-bezier(.2,.9,.3,1.2) .45s both}
+@keyframes radarIn{from{opacity:0;transform:scale(.35)}to{opacity:1;transform:scale(1)}}
+.bars{list-style:none;margin-top:14px}
+@media (min-width:720px){.bars{margin-top:0}}
+.bar-row{margin-top:11px;transition:background .15s;border-radius:8px}
+.bar-row:hover{background:rgba(217,164,65,.07)}
+.bar-label{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-soft)}
+.bar-label .nm{font-weight:600;color:var(--ink)}
+.bar-label .top-badge{font-size:10px;color:var(--ink);background:var(--gold-soft);border-radius:999px;padding:1px 7px;letter-spacing:1px}
+.bar-track{margin-top:4px;height:9px;border-radius:5px;background:var(--gold-faint);overflow:hidden}
+.bar-track i{display:block;height:100%;width:0;border-radius:0 5px 5px 0;background:var(--red);
+  transition:width .8s cubic-bezier(.25,.9,.3,1);transition-delay:var(--bd,0s)}
+.bar-val{font-variant-numeric:tabular-nums;font-size:11.5px;color:var(--ink-faint)}
+.rc-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rc-tags .tag{font-size:12px;color:var(--red-deep);background:rgba(200,52,42,.06);border:1px solid rgba(200,52,42,.25);border-radius:999px;padding:4px 12px}
+.rc-lucky{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--ink-soft)}
+.rc-lucky .dot{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--gold);flex:none}
+.rc-ritual{margin-top:14px;background:var(--gold-bg);border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--ink-soft);line-height:1.8}
+.rc-ritual b{color:var(--red-deep);font-family:var(--serif);letter-spacing:1px}
+.rc-foot{text-align:center;margin-top:24px;padding-top:14px;border-top:1px solid var(--gold-soft);font-size:12px;color:var(--ink-faint);line-height:1.9}
+.rc-foot .big{font-family:var(--serif);color:var(--ink-soft);letter-spacing:2px;font-size:13px}
+.result-actions{display:flex;flex-direction:column;align-items:center;margin-top:22px}
+.preview-tag{display:none;text-align:center;margin-top:10px;font-size:11px;color:var(--ink-faint)}
+.preview-tag.show{display:block}
+#confetti-canvas{position:fixed;inset:0;z-index:40;pointer-events:none}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<svg class="lantern l" viewBox="0 0 60 92" aria-hidden="true">
+  <line x1="30" y1="0" x2="30" y2="14" stroke="#b8860b" stroke-width="2"/>
+  <rect x="24" y="12" width="12" height="7" rx="2" fill="#d9a441"/>
+  <ellipse cx="30" cy="40" rx="22" ry="24" fill="#c8342a"/>
+  <ellipse cx="30" cy="40" rx="22" ry="24" fill="none" stroke="#a02620" stroke-width="1.4"/>
+  <path d="M18 26 Q30 20 42 26 M14 40 H46 M18 54 Q30 60 42 54" stroke="#e6b96a" stroke-width="1.3" fill="none"/>
+  <rect x="24" y="61" width="12" height="6" rx="2" fill="#d9a441"/>
+  <line x1="30" y1="67" x2="30" y2="80" stroke="#d9a441" stroke-width="1.6"/>
+  <circle cx="30" cy="83" r="2.6" fill="#d9a441"/>
+</svg>
+<svg class="lantern r" viewBox="0 0 60 92" aria-hidden="true">
+  <line x1="30" y1="0" x2="30" y2="14" stroke="#b8860b" stroke-width="2"/>
+  <rect x="24" y="12" width="12" height="7" rx="2" fill="#d9a441"/>
+  <ellipse cx="30" cy="40" rx="22" ry="24" fill="#c8342a"/>
+  <ellipse cx="30" cy="40" rx="22" ry="24" fill="none" stroke="#a02620" stroke-width="1.4"/>
+  <path d="M18 26 Q30 20 42 26 M14 40 H46 M18 54 Q30 60 42 54" stroke="#e6b96a" stroke-width="1.3" fill="none"/>
+  <rect x="24" y="61" width="12" height="6" rx="2" fill="#d9a441"/>
+  <line x1="30" y1="67" x2="30" y2="80" stroke="#d9a441" stroke-width="1.6"/>
+  <circle cx="30" cy="83" r="2.6" fill="#d9a441"/>
+</svg>
+<div class="fw fw1"></div><div class="fw fw2"></div><div class="fw fw3"></div>
+
+<main id="app">
+
+  <!-- 首页 -->
+  <section id="page-home" class="page home active">
+    <div class="badge">🐑 2027 · 新年特供</div>
+    <div class="home-frame">
+      <h1>你的2027年<br>人生剧本</h1>
+      <div class="gold-div"><span>新年开卷</span></div>
+      <p class="home-sub">不问你是什么人，只看你怎么过日子。<br>25道生活小题，测出新的一年你会活成哪部剧。</p>
+    </div>
+    <div class="chips">
+      <span class="chip">25 题</span>
+      <span class="chip">约 3 分钟</span>
+      <span class="chip">11 种剧本结局</span>
+    </div>
+    <button class="btn btn-main" id="btnStart">翻开我的2027剧本 ✨</button>
+    <div><button class="btn btn-ghost" id="btnContinue" style="display:none"></button></div>
+    <p class="home-note">纯趣味测试 · 娱乐为主 · 不构成任何人生建议<br>答案只保存在你自己的设备上</p>
+  </section>
+
+  <!-- 答题页 -->
+  <section id="page-quiz" class="page">
+    <div class="quiz-top">
+      <div class="qt-row">
+        <div class="qt-num">第 <b id="qtCur">1</b><span style="color:var(--ink-faint)"> / 25 题</span></div>
+        <div class="qtag" id="qTag">日常习惯</div>
+      </div>
+      <div class="track"><i id="trackFill"></i></div>
+    </div>
+    <div class="qcard" id="qCard" data-num="Q1">
+      <div id="qBox"></div>
+    </div>
+    <div class="qnav">
+      <button class="btn btn-nav btn-prev" id="btnPrev">← 上一题</button>
+      <button class="btn btn-nav btn-next" id="btnNext" disabled>下一题 →</button>
+    </div>
+    <div class="qhint" id="qHint">先选一个选项再继续哦 ~</div>
+  </section>
+
+  <!-- 生成页 -->
+  <section id="page-gen" class="page gen">
+    <div class="seal-wrap">
+      <div class="seal-ring"></div>
+      <div class="seal">2027</div>
+    </div>
+    <div class="gen-lines"><span id="genText">正在翻阅你的25个答案…</span></div>
+  </section>
+
+  <!-- 结果页 -->
+  <section id="page-result" class="page">
+    <div class="share-card" id="resultCard"></div>
+    <div class="preview-tag" id="previewTag">预览模式：当前结果由链接参数指定，非真实作答</div>
+    <div class="result-actions">
+      <button class="btn btn-main" id="btnRetake" style="margin-top:0">🔄 重新测试，换一个剧本</button>
+    </div>
+  </section>
+
+</main>
+
+<canvas id="confetti-canvas"></canvas>
+
+<script>
+/*==QUIZ-DATA-START==*/
+const DIM_ORDER = ['A','B','C','D','E','F','G'];
+const DIMS = {
+  A:{name:'行动力', short:'行动'},
+  B:{name:'社交力', short:'社交'},
+  C:{name:'规划力', short:'规划'},
+  D:{name:'共情力', short:'共情'},
+  E:{name:'创造力', short:'脑洞'},
+  F:{name:'探索力', short:'冒险'},
+  G:{name:'稳定力', short:'稳定'}
+};
+const QUESTIONS = [
+  {tag:'日常习惯', q:'周末早上自然醒，你的第一反应是——', opts:[
+    {t:'一骨碌爬起来，感觉今天必须干成点什么', d:'A'},
+    {t:'先摸手机，把昨晚攒下的消息回掉', d:'B'},
+    {t:'躺着把今天要做的事在心里过一遍', d:'C'},
+    {t:'给自己慢慢做份早餐，不慌不忙地开始', d:'D'}
+  ]},
+  {tag:'日常习惯', q:'打开你的手机相册，占比最高的照片是——', opts:[
+    {t:'计划表、清单和各种截图', d:'C'},
+    {t:'和朋友们的合照、聚会抓拍', d:'B'},
+    {t:'路上随手拍的风景和奇怪的路牌', d:'F'},
+    {t:'各种打卡记录，见证我的执行力', d:'A'}
+  ]},
+  {tag:'日常习惯', q:'突然多出一整天完全自由的时间，你会——', opts:[
+    {t:'把拖了很久的事一口气清掉，爽完为止', d:'A'},
+    {t:'背上包，去一个没去过的地方', d:'F'},
+    {t:'买点好菜，给家人朋友做顿饭', d:'D'},
+    {t:'折腾那个攒了很久的奇思妙想', d:'E'}
+  ]},
+  {tag:'日常习惯', q:'你的手机桌面（APP摆放）是什么画风？', opts:[
+    {t:'文件夹分类清晰，命名工整', d:'C'},
+    {t:'高频APP前置，点开就干正事', d:'A'},
+    {t:'社交软件占了一整屏', d:'B'},
+    {t:'收藏了一堆奇怪的工具APP，总想试试新的', d:'E'}
+  ]},
+  {tag:'日常习惯', q:'购物车里躺着最多的是——', opts:[
+    {t:'好看但暂时不知道干嘛用的小东西', d:'E'},
+    {t:'比过价、看过测评，就等一个最低点下单', d:'C'},
+    {t:'为「下次出发」准备的新装备', d:'F'},
+    {t:'打算送人的小礼物，想着对方收到会很开心', d:'D'}
+  ]},
+  {tag:'处事方式', q:'突然被安排一个从没接触过的任务，你的第一反应是——', opts:[
+    {t:'先干起来，边做边弄懂', d:'A'},
+    {t:'先查资料、列方案，想清楚再动手', d:'C'},
+    {t:'先找人打听，有没有现成经验可以抄', d:'B'},
+    {t:'不慌，这种事急不来，慢慢推进', d:'G'}
+  ]},
+  {tag:'处事方式', q:'一件事搞砸了一小块，你会——', opts:[
+    {t:'第一时间补救，不能让窟窿变大', d:'A'},
+    {t:'先安抚被影响到的人，事情可以慢慢修', d:'D'},
+    {t:'已经在想能不能将错就错，换个新玩法', d:'E'},
+    {t:'深呼吸，问题不大，天塌不下来', d:'G'}
+  ]},
+  {tag:'处事方式', q:'「计划赶不上变化」发生的时候，你——', opts:[
+    {t:'立刻重排计划，把影响都算进去', d:'C'},
+    {t:'先找人吐槽两句，情绪疏散了再干活', d:'B'},
+    {t:'反而有点兴奋，变数才有意思', d:'F'},
+    {t:'该干嘛干嘛，走到哪步说哪步', d:'G'}
+  ]},
+  {tag:'处事方式', q:'面对一个「再不做就没了」的机会，你——', opts:[
+    {t:'时不我待，直接冲', d:'A'},
+    {t:'快速盘一遍得失，可行就上', d:'C'},
+    {t:'机会本来就是用来试的，失败也值', d:'F'},
+    {t:'没准备好就是没准备好，等下一个也行', d:'G'}
+  ]},
+  {tag:'处事方式', q:'关于「待办清单」，最像你的是——', opts:[
+    {t:'有专门的工具，还分了优先级', d:'C'},
+    {t:'清单很长，但划掉一条是一条，超爽', d:'A'},
+    {t:'待办和脑洞混在一个本子里，经常跑偏', d:'E'},
+    {t:'清单里永远躺着一条「陪陪某某」', d:'D'}
+  ]},
+  {tag:'社交模式', q:'群聊突然冷场了，你会——', opts:[
+    {t:'第一个跳出来接话，暖场是本职', d:'B'},
+    {t:'私聊那个刚才发言没人理的人', d:'D'},
+    {t:'甩一张离谱表情包，画风立刻歪掉', d:'E'},
+    {t:'默默潜水，冷场也是一种清净', d:'G'}
+  ]},
+  {tag:'社交模式', q:'进入一个全新环境（新班级 / 新公司 / 新社群），你——', opts:[
+    {t:'一周之内和一半的人混熟', d:'B'},
+    {t:'直接约人吃饭，主动破冰', d:'A'},
+    {t:'先观察，搞清楚谁是谁再行动', d:'C'},
+    {t:'不着急，缘分到了自然就熟了', d:'G'}
+  ]},
+  {tag:'社交模式', q:'朋友聚会里，你通常是——', opts:[
+    {t:'气氛担当，全场都能聊两句', d:'B'},
+    {t:'照顾角落里插不上话的那个人', d:'D'},
+    {t:'提议玩点新花样，拒绝老三样', d:'F'},
+    {t:'找个舒服的位置，当安静的微笑观众', d:'G'}
+  ]},
+  {tag:'社交模式', q:'朋友向你倒苦水的时候，你——', opts:[
+    {t:'帮着把问题捋一遍，一起想怎么办', d:'C'},
+    {t:'拉上ta出门走走，吹吹风比讲道理管用', d:'F'},
+    {t:'「别难了，走，我陪你一起去处理」', d:'A'},
+    {t:'安静听完，陪着就是最好的支持', d:'G'}
+  ]},
+  {tag:'社交模式', q:'关于社交电量，最像你的是——', opts:[
+    {t:'越聊越有电，独处太久反而难受', d:'B'},
+    {t:'更喜欢一对一的深度聊天，人多了累', d:'D'},
+    {t:'和聊得来的人能天马行空聊到天亮', d:'E'},
+    {t:'热闹可以，但一定要留足自己充电的时间', d:'G'}
+  ]},
+  {tag:'情绪反应', q:'被当众夸奖的那一刻，你——', opts:[
+    {t:'坦然接住，还能顺势把气氛带热', d:'B'},
+    {t:'表面淡定，心里已经开心得记进小日记', d:'D'},
+    {t:'笑笑说谢谢，开心但不飘', d:'G'},
+    {t:'当场开始琢磨：要不要以此为灵感搞点创作', d:'E'}
+  ]},
+  {tag:'情绪反应', q:'遇到糟心事的那个晚上，你——', opts:[
+    {t:'干脆起来行动：夜跑、收拾屋子，用累治愈', d:'A'},
+    {t:'洗个热水澡早早睡，明天再说', d:'G'},
+    {t:'出门走一大圈吹吹风，走着走着就想通了', d:'F'},
+    {t:'打开备忘录，把情绪写成一段东西', d:'E'}
+  ]},
+  {tag:'情绪反应', q:'被人误会了，你会——', opts:[
+    {t:'挑个合适的时机，把事情从头讲清楚', d:'C'},
+    {t:'直接找对方当面说开，不留隔夜误会', d:'A'},
+    {t:'不急着辩解，时间会证明一切', d:'G'},
+    {t:'先委屈一会儿，但我从不记仇', d:'D'}
+  ]},
+  {tag:'情绪反应', q:'压力大到爆表的时候，你会——', opts:[
+    {t:'把压力拆成一条条任务，拆完就不吓人了', d:'C'},
+    {t:'越压越有想法，脑子停不下来', d:'E'},
+    {t:'特别想疯玩一场，痛快释放', d:'F'},
+    {t:'先吃顿好的，把自己的胃照顾好', d:'D'}
+  ]},
+  {tag:'情绪反应', q:'半夜突然emo了，你大概率会——', opts:[
+    {t:'告诉自己「情绪会过去」，然后真的睡着', d:'G'},
+    {t:'找人聊聊天，聊着聊着就好了', d:'B'},
+    {t:'打开备忘录，写一堆天马行空的东西', d:'E'},
+    {t:'越想越清醒，开始认真查「明天出发的票」', d:'F'}
+  ]},
+  {tag:'兴趣偏好', q:'报兴趣班的话，你会选——', opts:[
+    {t:'攀岩、潜水、滑板，刺激一点的那种', d:'F'},
+    {t:'搏击操、跑步团，出一身汗的那种', d:'A'},
+    {t:'烘焙、插花、茶道，美美的那种', d:'D'},
+    {t:'书法、围棋，讲章法、能修炼耐心的那种', d:'C'}
+  ]},
+  {tag:'兴趣偏好', q:'你的旅行画风更接近——', opts:[
+    {t:'机票一订，路线到了再说', d:'F'},
+    {t:'行程表精确到小时，还备好Plan B', d:'C'},
+    {t:'人越多越热闹，主打一个组局', d:'B'},
+    {t:'去熟悉的地方，住熟悉的酒店', d:'G'}
+  ]},
+  {tag:'兴趣偏好', q:'刷手机的时候，最能「吸走」你的是——', opts:[
+    {t:'冷知识、脑洞科普、未解之谜', d:'E'},
+    {t:'干货教程，看完就忍不住想练手', d:'A'},
+    {t:'朋友们的最新动态，一条都不错过', d:'B'},
+    {t:'旅行vlog、极限运动、探险直播', d:'F'}
+  ]},
+  {tag:'兴趣偏好', q:'周末满血复活的方式是——', opts:[
+    {t:'做顿好吃的、收拾屋子，被热爱包围', d:'D'},
+    {t:'沉浸搞自己的小项目，一坐一下午', d:'E'},
+    {t:'约上一桌饭局，笑够本', d:'B'},
+    {t:'骑车去一个从没去过的角落', d:'F'}
+  ]},
+  {tag:'兴趣偏好', q:'如果给2027年的自己送一个字，你选——', opts:[
+    {t:'冲', d:'A'},
+    {t:'稳', d:'G'},
+    {t:'造', d:'E'},
+    {t:'暖', d:'D'}
+  ]}
+];
+const SCRIPTS = {
+  A:{ name:'热血开挂剧本', emoji:'🔥', demo:['A'],
+    quote:'2027年的剧情提示：主角今天也没在等奇迹。',
+    reason:'你的「{d1}」冲到了 {p1}%，全场最高——别人还在「想」，你的进度条已经悄悄走到一半。2027年的每个flag，都是你亲手钉进墙里的；副线的「{d2}」（{p2}%）会时不时抢镜，但主旋律依然是：先干再说。',
+    adv:'你有一种很多人没有的「开始的能力」——多数人输在永远停在计划，而你永远有第一版。推土机式的执行力，是你2027年最硬的底牌。',
+    egg:'2027年的某个普通周二，你会随手开始一件小事；三个月后回头看，它已经悄悄长成了你的代表作。',
+    tags:['先干再说','行动量即运气','主角光环'],
+    color:'#c8342a', colorName:'烈焰红',
+    ritual:'把2027年最想做的那件事，拆成今天就能完成的10分钟版本——现在就做掉它。'},
+  B:{ name:'人间主场剧本', emoji:'🎉', demo:['B'],
+    quote:'你一出场，2027年的空气都热闹起来了。',
+    reason:'你的「{d1}」以 {p1}% 拿下最高分——你的能量来自人与人之间，消息秒回、气氛你来带，朋友圈的「活人感」就是你的招牌。副线「{d2}」（{p2}%）负责托底。',
+    adv:'你是天然的「连接器」：消息、资源、机会都在你这里中转。2027年最值钱的人脉，可能就是你自己。',
+    egg:'2027年那场你差点不想去的聚会，会因为你的出现变得完全不一样——其中一个新认识的人，会改写你这一年的走向。',
+    tags:['氛围发动机','天生自来熟','人气值+1'],
+    color:'#e07a3f', colorName:'珊瑚橙',
+    ritual:'给一位很久没联系的老朋友发一句「新年快乐，突然想起你」——剧情会从这句开始。'},
+  C:{ name:'人生导演剧本', emoji:'🎬', demo:['C'],
+    quote:'别人的人生是即兴演出，你的人生有分镜脚本。',
+    reason:'你的「{d1}」拿到 {p1}% 的高分——你习惯把混沌的日子过成清单和方案，风险到你这里都会提前被写进Plan B。副线「{d2}」（{p2}%）是你镜头里的第二主角。',
+    adv:'你有罕见的「把大目标切成小台阶」的能力，焦虑在你的清单面前会自动瓦解。2027年，你的稳是别人羡慕不来的底气。',
+    egg:'2027年年初随手写下的那张计划清单，年底翻出来会惊掉你自己的下巴——完成度高得像开了透视挂。',
+    tags:['万物皆可列清单','Plan B预备役','确定性的浪漫'],
+    color:'#2f5d50', colorName:'墨绿鎏金',
+    ritual:'写三句「年底想看到的自己」，贴在只有你自己看得到的地方。'},
+  D:{ name:'月光治愈剧本', emoji:'🌙', demo:['D'],
+    quote:'你往那儿一站，2027年的风都变温柔了。',
+    reason:'你的「{d1}」拿到 {p1}%，全场最高——你对情绪的接收精度远超常人，谁低落了你总是第一个察觉。你的温柔，会是很多人2027年里重要的一束光。副线「{d2}」（{p2}%）在悄悄替你撑腰。',
+    adv:'高共情力是稀缺天赋，你适合一切「需要被信任」的位置。只是别忘了把它也分给自己一点——你是自己的终身治愈师。',
+    egg:'2027年你随口安慰过的一个人的一个很小很小的举动，会在很久之后被你意外知晓——原来你真的照亮过谁。',
+    tags:['人间小太阳','情绪雷达','温柔且有力量'],
+    color:'#e8b4b8', colorName:'月白樱粉',
+    ritual:'把平时总对别人说的那句安慰，写下来送给自己。'},
+  E:{ name:'宇宙灵感剧本', emoji:'🪐', demo:['E'],
+    quote:'别人的2027是日历，你的2027是写满奇思妙想的草稿纸。',
+    reason:'你的「{d1}」冲到 {p1}%——你的大脑是高频运转的灵感发生器，看到什么都想「要不要试试」，无聊根本排不进你的日程表。副线「{d2}」（{p2}%）负责给你的灵感找出口。',
+    adv:'创造力是这个时代最抗贬值的资产。你缺的从来不是想法，是把其中一个认真做完的决心——2027年挑一个，把它养大。',
+    egg:'2027年你随手记在备忘录里的某个「离谱点子」，年底会变成一群人围着讨论的东西。',
+    tags:['灵感永动机','脑洞即天赋','禁止无聊'],
+    color:'#6f5fae', colorName:'星紫',
+    ritual:'新开一页备忘录，标题写「2027灵感池」，今天先丢进去一个点子。'},
+  F:{ name:'旷野剧本', emoji:'🧭', demo:['F'],
+    quote:'「人生是旷野」——这句话就是照着你写的。',
+    reason:'你的「{d1}」以 {p1}% 领跑全场——新鲜感是你的燃料，重复是你的天敌。别人看到「不确定」，你看到的是「还没解锁」。副线「{d2}」（{p2}%）是你的行囊。',
+    adv:'你的试错阈值天生比别人高：同样摔一跤，别人原地emo，你已经在复盘下一站了。2027年的世界，会奖励敢先出发的人。',
+    egg:'2027年你会去一个从没想过自己会去的地方，或者解锁一件从没想过自己敢做的事——回来之后，整个人的气场都不一样了。',
+    tags:['说走就走','未解锁区域','胆量是练出来的'],
+    color:'#5b8db8', colorName:'天青蓝',
+    ritual:'在地图上钉一个「2027想去看看」的图钉，越具体越好。'},
+  G:{ name:'大后期稳赢剧本', emoji:'⛰️', demo:['G'],
+    quote:'不慌，是2027年最高级的开挂姿势。',
+    reason:'你的「{d1}」拿到 {p1}%，全场最高——天塌下来你先吃饭，风波再大你先睡觉。你的内核稳到让身边人默认：有你在，就没事。副线「{d2}」（{p2}%）负责偶尔给你加点戏。',
+    adv:'你是天然的「压舱石」：越动荡的环境，你这种稳定输出的选手越值钱。别人烧完电量，你还在匀速前进。',
+    egg:'2027年所有人都在同一件事上集体慌乱时，你会是那个说「问题不大」的人——而且事后证明，你是对的。',
+    tags:['内核稳定','后期发力','静音开挂'],
+    color:'#a97e5f', colorName:'陶土米棕',
+    ritual:'给自己定一条2027年的「不慌守则」，只写一条，写完就算数。'},
+  MVP:{ name:'全场MVP剧本', emoji:'🏆', demo:['A','B'], combo:['A','B'],
+    quote:'行动派的身体，社交党的嘴——2027年想低调都难。',
+    reason:'「{d1}」{p1}% ×「{d2}」{p2}%，双引擎同时点火——你不但自己跑得快，还能喊上一群人一起跑。提案、组局、张罗，你是一体化选手。',
+    adv:'你拥有稀有的「发起能力」：从0到1这件事，多数人想很多，你是真的会拉群、定时间、开工。2027年，你会成为某个圈子里默认的组织者。',
+    egg:'2027年你随手张罗的某次活动，会变成大家默认的固定保留项目——而且会持续很多年。',
+    tags:['天生发起人','拉群型选手','人气×执行力'],
+    color:'#c8342a', colorName:'红金双拼',
+    ritual:'把2027年第一个想做的事，今天就拉个群（或约一个人）正式启动。'},
+  DREAM:{ name:'造梦冒险家剧本', emoji:'🎪', demo:['E','F'], combo:['E','F'],
+    quote:'左手脑洞，右手船票，你的人生自带BGM。',
+    reason:'「{d1}」{p1}% ×「{d2}」{p2}%——你不满足于想，还要去亲眼看看。想象力负责画地图，胆量负责踩油门，别人写计划，你直接写游记。',
+    adv:'你是稀有款「梦想落地机」，把点子变成经历的速度快过大多数人。2027年结束的时候，你的人生素材库会丰富到可以直接出书。',
+    egg:'2027年某次你的「临时起意」，会变成年底饭桌上讲得最精彩的那个故事。',
+    tags:['即兴创作型人生','点子执行率超高','故事体质'],
+    color:'#3ba282', colorName:'极光蓝绿',
+    ritual:'写下三个「听起来就很疯狂」的小愿望，2027年解锁其中一个。'},
+  TENDER:{ name:'温柔清醒剧本', emoji:'🫧', demo:['D','G'], combo:['D','G'],
+    quote:'温柔是底色，清醒是骨相。',
+    reason:'「{d1}」{p1}% ×「{d2}」{p2}%——你能接住别人的情绪，也接得住自己的。不内耗、不越界，你的温柔是有边界的温柔，你的清醒是不伤人的清醒。',
+    adv:'高共情＋高稳定，这个组合在2027年几乎是社交硬通货——你是朋友圈里「那个可以放心说话的人」。',
+    egg:'2027年某个平常的傍晚，你会突然意识到：原来自己早就把日子过成了想要的样子。',
+    tags:['温柔有边界','情绪自由','通透体质'],
+    color:'#9db8c4', colorName:'月白雾蓝',
+    ritual:'写下三条「2027不内耗守则」，第一条留给：别人的情绪，不背。'},
+  BAL:{ name:'多线人生剧本', emoji:'🎲', demo:[], hidden:true,
+    quote:'把七个维度全部点亮的人，2027年才会遇到多线剧情。',
+    reason:'你的七个维度均衡得像开了比例挂，最高的「{d1}」也只领先一点点——这意味着不管2027年给你发什么牌，你都能上手打两局。',
+    adv:'超强适应性：单一型选手顺风局起飞，而你在任何局势里都能找到自己的打法。这种「没有短板」的配置，是隐藏款中的隐藏款。',
+    egg:'2027年你的年度关键词是「没想到」——没想到会开始那件事，没想到能坚持这么久，没想到遇见那个人。到时候记得回来对答案。',
+    tags:['六边形战士','隐藏款','剧情自由'],
+    color:'#c1913c', colorName:'鎏金',
+    ritual:'把今年的愿望写成盲盒，每月随机抽一个解锁。'}
+};
+const COMBOS = [
+  {pair:['A','B'], key:'MVP'},
+  {pair:['E','F'], key:'DREAM'},
+  {pair:['D','G'], key:'TENDER'}
+];
+function scoreAnswers(answers){
+  const pts = {}, maxs = {};
+  DIM_ORDER.forEach(k=>{ pts[k]=0; maxs[k]=0; });
+  QUESTIONS.forEach((q,i)=>{
+    q.opts.forEach(o=>{ maxs[o.d]++; });
+    const a = answers[i];
+    if(a!=null && q.opts[a]) pts[q.opts[a].d]++;
+  });
+  const norm = {};
+  DIM_ORDER.forEach(k=>{ norm[k] = Math.round(30 + 70*pts[k]/maxs[k]); });
+  const order = DIM_ORDER.slice().sort((a,b)=>
+    norm[b]-norm[a] || pts[b]-pts[a] || DIM_ORDER.indexOf(a)-DIM_ORDER.indexOf(b));
+  return {pts, maxs, norm, order};
+}
+function pickScript(res){
+  const n = res.norm, o = res.order;
+  if(n[o[0]] - n[o[3]] <= 4) return 'BAL'; /* 隐藏款：七维近乎全平（随机作答约5%命中） */
+  if(n[o[0]] - n[o[1]] <= 6){
+    for(const c of COMBOS){
+      if(c.pair.includes(o[0]) && c.pair.includes(o[1])) return c.key;
+    }
+  }
+  return o[0];
+}
+/*==QUIZ-DATA-END==*/
+
+/* ---------- UI 逻辑 ---------- */
+(function(){
+  const $ = id => document.getElementById(id);
+  const TOTAL = QUESTIONS.length;
+  const STORAGE_KEY = 'juben2027_v1';
+  const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const state = { idx:0, answers:new Array(TOTAL).fill(null), timer:null, screen:'home' };
+
+  function store(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({idx:state.idx, answers:state.answers})); }catch(e){}
+  }
+  function restore(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return null;
+      const d = JSON.parse(raw);
+      if(!d || !Array.isArray(d.answers) || d.answers.length!==TOTAL) return null;
+      return d;
+    }catch(e){ return null; }
+  }
+
+  function go(screen){
+    state.screen = screen;
+    ['page-home','page-quiz','page-gen','page-result'].forEach(id=>$(id).classList.remove('active'));
+    $('page-'+screen).classList.add('active');
+    document.body.classList.toggle('result-active', screen==='result');
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- 答题 ---------- */
+  function renderQuestion(){
+    const i = state.idx, q = QUESTIONS[i];
+    $('qtCur').textContent = i+1;
+    $('qTag').textContent = q.tag;
+    $('qCard').setAttribute('data-num','Q'+(i+1));
+    const letters = ['A','B','C','D'];
+    $('qBox').innerHTML =
+      '<div class="qtext">'+q.q+'</div>'+
+      '<div class="opts" id="qOpts">'+ q.opts.map((o,j)=>
+        '<button type="button" class="opt'+(state.answers[i]===j?' sel':'')+'" data-i="'+j+'">'+
+        '<span class="key">'+(state.answers[i]===j?'✓':letters[j])+'</span>'+
+        '<span>'+o.t+'</span></button>'
+      ).join('') +'</div>';
+    const answered = state.answers[i]!=null;
+    $('btnNext').disabled = !answered;
+    $('btnNext').textContent = i===TOTAL-1 ? '生成我的剧本 ✨' : '下一题 →';
+    $('btnPrev').disabled = i===0;
+    $('qHint').classList.remove('show');
+    const pct = ((i + (answered?1:0)) / TOTAL) * 100;
+    requestAnimationFrame(()=>{ $('trackFill').style.width = pct+'%'; });
+  }
+
+  function selectOpt(j){
+    const i = state.idx;
+    state.answers[i] = j; store();
+    const opts = $('qOpts').children;
+    const letters = ['A','B','C','D'];
+    for(let k=0;k<opts.length;k++){
+      const on = k===j;
+      opts[k].classList.toggle('sel', on);
+      opts[k].querySelector('.key').textContent = on ? '✓' : letters[k];
+    }
+    $('btnNext').disabled = false;
+    $('qHint').classList.remove('show');
+    $('trackFill').style.width = ((i+1)/TOTAL*100)+'%';
+    if(state.timer) clearTimeout(state.timer);
+    state.timer = setTimeout(()=>{ state.timer=null; advance(); }, 320);
+  }
+
+  function advance(){
+    if(state.idx < TOTAL-1){
+      state.idx++; store(); renderQuestion();
+    }else{
+      finish();
+    }
+  }
+
+  function finish(){
+    if(state.timer){ clearTimeout(state.timer); state.timer=null; }
+    go('gen');
+    const lines = ['正在翻阅你的25个答案…','正在给2027年的你分配戏份…','剧本装订中，烫金成型…'];
+    let li = 0;
+    const g = $('genText');
+    const tick = setInterval(()=>{ li=(li+1)%lines.length; g.innerHTML=''; const s=document.createElement('span'); s.textContent=lines[li]; g.appendChild(s); }, 680);
+    setTimeout(()=>{ clearInterval(tick); showResult(scoreAnswers(state.answers), null); }, 1800);
+  }
+
+  /* ---------- 结果 ---------- */
+  function demoRes(key){
+    const demo = SCRIPTS[key].demo || [];
+    const norm = {};
+    DIM_ORDER.forEach((k,i)=>{ norm[k] = demo.includes(k) ? 96 - demo.indexOf(k)*2 : 55 - i*2; });
+    const order = DIM_ORDER.slice().sort((a,b)=> norm[b]-norm[a]);
+    const maxs = {}; DIM_ORDER.forEach(k=> maxs[k]=15);
+    return {pts:null, maxs, norm, order, demo:true};
+  }
+
+  function fillTokens(tpl, res, key){
+    const o = res.order;
+    return tpl
+      .replace(/\{d1\}/g, DIMS[o[0]].name).replace(/\{p1\}/g, res.norm[o[0]])
+      .replace(/\{d2\}/g, DIMS[o[1]].name).replace(/\{p2\}/g, res.norm[o[1]]);
+  }
+
+  function radarSVG(res){
+    const CX=120, CY=118, R=86;
+    const pt = (i,r)=>{
+      const ang = (-90 + i*360/7) * Math.PI/180;
+      return [CX + r*Math.cos(ang), CY + r*Math.sin(ang)];
+    };
+    const ring = f => DIM_ORDER.map((_,i)=> pt(i,R*f).map(v=>v.toFixed(1)).join(',')).join(' ');
+    let s = '<svg viewBox="0 0 240 244" role="img" aria-label="七个性格维度得分雷达图">';
+    [1,.66,.33].forEach(f=>{ s += '<polygon points="'+ring(f)+'" fill="none" stroke="#e8dcc3" stroke-width="1"/>'; });
+    DIM_ORDER.forEach((k,i)=>{
+      const [x,y]=pt(i,R);
+      s += '<line x1="'+CX+'" y1="'+CY+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#e8dcc3" stroke-width="1"/>';
+    });
+    const data = DIM_ORDER.map((k,i)=>{
+      const r = R * Math.max(res.norm[k],8)/100;
+      const [x,y]=pt(i,r);
+      return {k, x, y, i};
+    });
+    s += '<g class="radar-data"><polygon points="'+data.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')+
+      '" fill="rgba(200,52,42,.14)" stroke="#c8342a" stroke-width="2" stroke-linejoin="round"/>';
+    data.forEach(p=>{
+      s += '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="4" fill="#c8342a" stroke="#fffdf7" stroke-width="2"/>';
+    });
+    s += '</g>';
+    DIM_ORDER.forEach((k,i)=>{
+      const [x,y]=pt(i,R+17);
+      const c = Math.cos((-90 + i*360/7) * Math.PI/180);
+      const anchor = Math.abs(c)<0.35 ? 'middle' : (c>0?'start':'end');
+      const dy = (i===0?0:4);
+      s += '<text x="'+x.toFixed(1)+'" y="'+(y+dy).toFixed(1)+'" text-anchor="'+anchor+'" font-size="11" fill="#6f5d4f" font-family="PingFang SC, sans-serif">'+DIMS[k].short+
+        ' <tspan fill="#3a2e26" font-weight="600">'+res.norm[k]+'</tspan></text>';
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function barsHTML(res){
+    const sorted = DIM_ORDER.slice().sort((a,b)=> res.norm[b]-res.norm[a] || DIM_ORDER.indexOf(a)-DIM_ORDER.indexOf(b));
+    const topKey = sorted[0];
+    return '<ul class="bars">'+ sorted.map((k,i)=>{
+      const pct = res.norm[k];
+      const raw = res.pts ? ' · '+res.pts[k]+'/'+res.maxs[k] : '';
+      const badge = k===topKey ? '<span class="top-badge">最高</span>' : '';
+      return '<li class="bar-row" title="'+DIMS[k].name+'：'+pct+'%'+raw+'">'+
+        '<div class="bar-label"><span class="nm">'+DIMS[k].name+'</span>'+badge+
+        '<span style="margin-left:auto" class="bar-val">'+pct+'%</span></div>'+
+        '<div class="bar-track"><i style="--bd:'+(i*0.06)+'s" data-w="'+pct+'"></i></div></li>';
+    }).join('') +'</ul>';
+  }
+
+  function showResult(res, forcedKey){
+    const key = forcedKey || pickScript(res);
+    const S = SCRIPTS[key];
+    const o = res.order;
+    const subKey = S.combo ? o[2] : o[1];
+    const subScript = SCRIPTS[subKey];
+    const reason = fillTokens(S.reason, res, key);
+    const sec = (emoji,title,body,d)=>(
+      '<div class="rc-sec rc-anim" style="--d:'+d+'s"><div class="rc-sec-title">'+emoji+' '+title+'</div><p>'+body+'</p></div>'
+    );
+    let html = '';
+    html += '<div class="rc-band">2027 新年特供 · 人生剧本已解锁</div>';
+    html += '<div class="rc-stamp">已解锁</div>';
+    html += '<div class="rc-eyebrow rc-anim" style="--d:.05s">YOUR 2027 SCRIPT</div>';
+    html += '<div class="rc-name rc-anim" style="--d:.1s">'+S.emoji+' 《'+S.name+'》</div>';
+    html += '<div class="rc-quote rc-anim" style="--d:.18s">'+S.quote+'</div>';
+    if(S.combo){
+      html += '<div class="rc-sub rc-anim" style="--d:.24s"><span class="s">隐藏组合 · <b>'+DIMS[S.combo[0]].short+'×'+DIMS[S.combo[1]].short+'</b></span>'+
+        '<span class="s"><b>'+DIMS[S.combo[0]].short+' '+res.norm[S.combo[0]]+'%</b> × <b>'+DIMS[S.combo[1]].short+' '+res.norm[S.combo[1]]+'%</b></span></div>';
+    }else if(S.hidden){
+      html += '<div class="rc-sub rc-anim" style="--d:.24s"><span class="s">🎲 隐藏款剧本</span><span class="s">最高维度 <b>'+DIMS[o[0]].short+' '+res.norm[o[0]]+'%</b></span></div>';
+    }else{
+      html += '<div class="rc-sub rc-anim" style="--d:.24s"><span class="s">主线 <b>'+DIMS[o[0]].short+' '+res.norm[o[0]]+'%</b></span>'+
+        '<span class="s">副线剧情 《'+subScript.name+'》</span></div>';
+    }
+    html += '<div class="rc-sec rc-anim" style="--d:.3s"><div class="rc-sec-title">📊 你的2027属性面板</div>'+
+      '<div class="panel"><div class="radar-box">'+radarSVG(res)+'</div>'+barsHTML(res)+'</div></div>';
+    html += sec('🎯','匹配理由', reason, .38);
+    html += sec('🍀','隐藏优势', S.adv, .46);
+    html += sec('🎁','趣味彩蛋', S.egg, .54);
+    html += '<div class="rc-anim" style="--d:.62s"><div class="rc-sec-title">🏷️ 2027关键词</div>'+
+      '<div class="rc-tags">'+S.tags.map(t=>'<span class="tag">#'+t+'</span>').join('')+'</div>'+
+      '<div class="rc-lucky"><span class="dot" style="background:'+S.color+'"></span>2027幸运色：'+S.colorName+'</div>'+
+      '<div class="rc-ritual"><b>新年小仪式：</b>'+S.ritual+'</div></div>';
+    html += '<div class="rc-foot rc-anim" style="--d:.7s"><div class="big">— 2027 · 把这一年过成你喜欢的样子 —</div>'+
+      '📸 截图这张卡片，去小红书晒出你的剧本<br>你的朋友也在抽剧本，测完记得@ta</div>';
+    $('resultCard').innerHTML = html;
+    $('previewTag').classList.toggle('show', !!res.demo);
+    go('result');
+    requestAnimationFrame(()=> requestAnimationFrame(()=>{
+      $('resultCard').querySelectorAll('.bar-track i').forEach(el=>{ el.style.width = el.getAttribute('data-w')+'%'; });
+    }));
+    if(!REDUCED) confettiBurst();
+  }
+
+  /* ---------- 彩带 ---------- */
+  function confettiBurst(){
+    const cv = $('confetti-canvas'), ctx = cv.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio||1, 2);
+    cv.width = innerWidth*dpr; cv.height = innerHeight*dpr;
+    ctx.scale(dpr,dpr);
+    const colors = ['#c8342a','#d9a441','#e8a33d','#a02620','#f2d8a0'];
+    const parts = [];
+    for(let i=0;i<110;i++){
+      parts.push({
+        x: Math.random()*innerWidth, y: -20 - Math.random()*innerHeight*0.4,
+        w: 5+Math.random()*5, h: 8+Math.random()*7,
+        vy: 2.2+Math.random()*2.8, vx: -1+Math.random()*2,
+        rot: Math.random()*Math.PI*2, vr: -0.12+Math.random()*0.24,
+        c: colors[i%colors.length]
+      });
+    }
+    const t0 = performance.now();
+    (function frame(t){
+      ctx.clearRect(0,0,innerWidth,innerHeight);
+      let alive = false;
+      parts.forEach(p=>{
+        p.y += p.vy; p.x += p.vx; p.rot += p.vr;
+        if(p.y < innerHeight+30) alive = true;
+        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.c; ctx.globalAlpha = .92;
+        ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
+      });
+      if(alive && t-t0 < 4200) requestAnimationFrame(frame);
+      else ctx.clearRect(0,0,innerWidth,innerHeight);
+    })(t0);
+  }
+
+  /* ---------- 事件 ---------- */
+  $('qBox').addEventListener('click', e=>{
+    const btn = e.target.closest('.opt');
+    if(btn) selectOpt(+btn.getAttribute('data-i'));
+  });
+  $('btnNext').addEventListener('click', ()=>{
+    if(state.answers[state.idx]==null){
+      const h=$('qHint'); h.classList.remove('show'); void h.offsetWidth; h.classList.add('show');
+      return;
+    }
+    if(state.timer){ clearTimeout(state.timer); state.timer=null; }
+    advance();
+  });
+  $('btnPrev').addEventListener('click', ()=>{
+    if(state.timer){ clearTimeout(state.timer); state.timer=null; }
+    if(state.idx>0){ state.idx--; store(); renderQuestion(); }
+  });
+  document.addEventListener('keydown', e=>{
+    if(state.screen!=='quiz') return;
+    if(['1','2','3','4'].includes(e.key)) selectOpt(+e.key-1);
+    else if(e.key==='ArrowRight' && state.answers[state.idx]!=null) advance();
+    else if(e.key==='ArrowLeft' && state.idx>0){ state.idx--; store(); renderQuestion(); }
+  });
+  $('btnStart').addEventListener('click', ()=>{ state.idx=0; state.answers=new Array(TOTAL).fill(null); store(); go('quiz'); renderQuestion(); });
+  $('btnRetake').addEventListener('click', ()=>{
+    state.idx=0; state.answers=new Array(TOTAL).fill(null); store(); go('quiz'); renderQuestion();
+  });
+
+  /* ---------- 启动 ---------- */
+  (function init(){
+    const saved = restore();
+    if(saved && saved.idx>0 && saved.idx<TOTAL && saved.answers.some(a=>a!=null)){
+      const bc = $('btnContinue');
+      bc.style.display='';
+      bc.textContent = '📖 继续上次 · 做到第'+(saved.idx+1)+'题';
+      bc.addEventListener('click', ()=>{ state.idx=saved.idx; state.answers=saved.answers; go('quiz'); renderQuestion(); });
+    }
+    const rp = new URLSearchParams(location.search).get('r');
+    if(rp && SCRIPTS[rp]) showResult(demoRes(rp), rp);
+  })();
+})();
+</script>
+</body>
+</html>
